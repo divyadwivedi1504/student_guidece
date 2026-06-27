@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile Page</title>
+  <link rel="stylesheet" href="./styleprofile.css">
+
+</head>
+<body>
+  <nav>
+    <div class="logo">CareerGuide</div>
+    <div>
+      <a href="./home.html">Home</a>
+      <a href="./after10th.html">10th Options</a>
+      <a href="./after12th.html">12th Paths</a>
+      <a href="./gov.html">Govt Jobs</a>
+      <a href="./signup.html">Signup</a>
+      <a href="./login.html">Login</a>
+      <a href="./profile.html">My Profile</a>
+
+    </div>
+  </nav>
+
+  <section class="profile-header">
+    <h1>Student Profile</h1>
+  </section>
+
+  <section class="profile-card">
+    <div class="profile-info">
+      <img src="./img.jpg" alt="Student Photo" />
+      <div id="profile-data">
+        <h3>Rahul Sharma</h3>
+        <p><strong>Email:</strong> rahul.sharma@example.com</p>
+        <p><strong>Class:</strong> 12th (Science)</p>
+        <p><strong>Interest:</strong> Engineering, Coding, AI</p>
+        <p><strong>Goals:</strong> To pursue Computer Engineering from a reputed college</p>
+      </div>
+    </div>
+    <div>
+      <button id="logoutbutton">
+        Log Out
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">10th Options</a></li>
+          <li><a href="#">12th Paths</a></li>
+          <li><a href="#">Govt Jobs</a></li>
+          <li><a href="#">Schemes</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Career Counselling</a></li>
+          <li><a href="#">Mock Tests</a></li>
+          <li><a href="#">Exam Syllabus</a></li>
+          <li><a href="#">Scholarships</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact Us</h4>
+        <ul>
+          <li>Email: support@careerguide.com</li>
+          <li>Phone: +91-9876543210</li>
+          <li>Address: Delhi, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Student Career Guide | All rights reserved</p>
+    </div>
+  </footer>
+  
+  <div id="profile"></div>
+
+  <script>
+
+    document.getElementById("logoutbutton").addEventListener("click",(e)=>{
+      localStorage.clear()
+      window.location.href = "login.html"
+    })
+
+    const token = localStorage.getItem("token");
+    console.log(token)
+    if (!token) {
+      alert("Not logged in!");
+      localStorage.clear()
+      window.location.href = "login.html";
+    }
+  
+    async function fetchProfile() {
+      const res = await fetch(`http://localhost:5000/api/profile`, {
+        headers:{
+          "x-auth-token": token
+        }
+      });
+      if (res.ok) {
+        const user = await res.json();
+        document.getElementById("profile-data").innerHTML = `
+          <h2>Profile</h2>
+          <p><strong>Name:</strong> ${user.name}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+        `;
+      } else {
+        alert(user.msg || "Error loading profile.");
+      }
+    }
+  
+    fetchProfile();
+  </script>
+  
+
+
+</body>
+</html> 

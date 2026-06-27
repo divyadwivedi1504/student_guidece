@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Page</title>
+  <link rel="stylesheet" href="./stylesignup.css">
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="logo">CareerGuide</div>
+    <div>
+      <a href="./home.html">Home</a>
+      <a href="./after10th.html">10th Options</a>
+      <a href="./after12th.html">12th Paths</a>
+      <a href="./gov.html">Govt Jobs</a>
+      <a href="./signup.html">Signup</a>
+      <a href="./login.html">Login</a>
+      <a href="./profile.html">My Profile</a>
+    </div>
+  </nav>
+
+  <!-- Header Section -->
+  <section class="profile-header">
+    <h1>Student Registration</h1>
+  </section>
+
+  <!-- Signup Form Card -->
+  <section class="profile-card">
+    <form id="signupForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Password" required />
+      </div>
+
+      <div class="form-group">
+        <label for="class">Class</label>
+        <select id="class" name="class" required>
+          <option value="">Select your class</option>
+          <option value="10">10th</option>
+          <option value="11">11th</option>
+          <option value="12">12th</option>
+          <option value="graduated">Graduated</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="interests">Interests</label>
+        <input type="text" id="interests" name="interests" placeholder="e.g. Engineering, Arts, Government Jobs" />
+      </div>
+
+      <button type="submit" class="submit-btn">Register</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">10th Options</a></li>
+          <li><a href="#">12th Paths</a></li>
+          <li><a href="#">Govt Jobs</a></li>
+          <li><a href="#">Schemes</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Career Counselling</a></li>
+          <li><a href="#">Mock Tests</a></li>
+          <li><a href="#">Exam Syllabus</a></li>
+          <li><a href="#">Scholarships</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Contact Us</h4>
+        <ul>
+          <li>Email: support@careerguide.com</li>
+          <li>Phone: +91-9876543210</li>
+          <li>Address: Delhi, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Student Career Guide | All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- Signup Script -->
+  <script>
+    // Redirect if already logged in
+    const token = localStorage.getItem("token");
+    if (token) {
+      alert("You are already logged in.");
+      window.location.href = "profile.html";
+    }
+
+    // Handle signup form
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password }),
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          alert("Signup successful! Please login.");
+          window.location.href = "login.html";
+        } else {
+          const errorData = await res.json();
+          alert(errorData.msg || "Signup failed.");
+        }
+      } catch (err) {
+        console.error("Signup error:", err);
+        alert("Something went wrong. Please try again later.");
+      }
+    });
+  </script>
+
+</body>
+
+</html>
